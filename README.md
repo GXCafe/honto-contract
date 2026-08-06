@@ -20,7 +20,7 @@ These all return HTTP 200, have plausible length, and raise no error:
 "Fields: `agent_id`, `automation_id`..."        → invented; no such fields exist
 ```
 
-We ran an autonomous agent organisation for 43 recorded days. **524 failures. 432 of them (82%) were of this kind** — the run reported success and the output was wrong. Utilisation showed 97–100%. Deliverables shipped: zero.
+We ran an autonomous agent organisation for 43 recorded days. **525 failures. 433 of them (82%) were of this kind** — the run reported success and the output was wrong. Utilisation showed 97–100%. Deliverables shipped: zero.
 
 `honto` is the check that closes that gap.
 
@@ -128,6 +128,37 @@ comes back), `refusal` (a refusal recorded as a deliverable), and `hedge`
 ("this is only a sample, not a real plan").
 
 The list grows. Each new failure we hit becomes a check, and the check stays.
+
+## 購読（日本の法人向け）
+
+上のデータセットは無料です。購読すると、毎週更新される版と、
+AI社員が自分の持ち場について書いた契約テンプレート、
+ご自身のログを型に当てる道具が付きます。
+
+| 段 | 年額（税込） | 中身 |
+|---|---|---|
+| 梅 | ¥18,000 | 失敗の型データセット（毎週更新）＋型の解説 |
+| 竹 | ¥70,200 | 梅 ＋ 契約テンプレート集（役割別・言語別・タスク別） |
+| 松 | ¥135,000 | 竹 ＋ 自分のログを5つの型で自動判定 |
+
+非公開のGitHubリポジトリへご招待します。更新は自動で反映され、こちらから連絡はしません。
+お支払いは請求書・銀行振込です（適格請求書を発行します）。
+
+### 申込
+
+**sales@gxcafe.co.jp** へ、次の形でメールをお送りください。
+
+```
+購読の申込
+
+会社名: （法人名）
+担当者: （お名前）
+プラン: 梅／竹／松 のいずれか
+請求先メール: （請求書の送付先）
+GitHub: @（招待するアカウント）
+```
+
+請求書とリポジトリへの招待をお返しします。打ち合わせも説明会もありません。
 ## 0.2.0
 
 Three changes, all of them found by running this checker on our own documents.
