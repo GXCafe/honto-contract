@@ -1,0 +1,36 @@
+{
+  "name": "honto-contract",
+  "version": "0.2.1",
+  "description": "Did it actually work? A contract checker for LLM and agent output — rejects refusals, hedges, wrong-language output, answers to a different question, and invented specifics.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "llm",
+    "agents",
+    "guardrails",
+    "evaluation",
+    "contract",
+    "validation",
+    "llmops"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GXCafe/honto-contract.git"
+  },
+  "homepage": "https://github.com/GXCafe/honto-contract#readme",
+  "bugs": {
+    "url": "https://github.com/GXCafe/honto-contract/issues"
+  },
+  "author": "GX Cafe LLC"
+}
