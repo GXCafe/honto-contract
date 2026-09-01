@@ -6,8 +6,9 @@ A contract checker for LLM and agent output. You declare what a valid answer mus
 
 Zero dependencies. Synchronous. Works on any string.
 
-*The failure dataset behind this checker, and the production watchdog templates we run on top of
-it, are available separately — [see below](#paid-tiers).*
+*Running agents unattended? Start with the free kit: a 24-point checklist and three harness
+templates — [The Unattended-Operation Kit for Local-LLM Agents](https://gxcafe.co.jp/harness-kit/?utm_source=npm-honto&utm_medium=readme&utm_campaign=harness-kit).
+No card. The failure dataset and the full template set are [available separately](#paid-tiers).*
 
 ## The problem
 
@@ -23,10 +24,10 @@ These all return HTTP 200, have plausible length, and raise no error:
 "Fields: `agent_id`, `automation_id`..."        → invented; no such fields exist
 ```
 
-We ran an autonomous agent organisation for 69 recorded days. **11802 failures. 7490 of them (63%) were of this kind** — the run reported success and the output was wrong. Utilisation showed 97–100%. Deliverables shipped: zero.
+We ran an autonomous agent organisation for 69 recorded days. **11850 failures. 7512 of them (63%) were of this kind** — the run reported success and the output was wrong. Utilisation showed 97–100%. Deliverables shipped: zero.
 
-> **What that percentage is a percentage of.** We recorded 11802 failures.
-> 9643 of them (82%) carry a type, and those types are the ones
+> **What that percentage is a percentage of.** We recorded 11850 failures.
+> 9671 of them (82%) carry a type, and those types are the ones
 > *this checker* defines — see `index.js`. So the figure above describes what our checker was
 > watching for, not the distribution of everything that can go wrong with an agent.
 > **A failure nobody was watching for is in neither the numerator nor the denominator.**
@@ -101,7 +102,7 @@ MIT
 ## What actually breaks
 
 These are not hypothetical failure modes. They are what a running agent organisation
-produced, counted from 11802 recorded failures over 69 recorded days
+produced, counted from 11850 recorded failures over 69 recorded days
 ([the dataset](https://huggingface.co/datasets/GXCafe/ai-agent-failure-logs), CC BY 4.0 — a training-ready [`cleaned/` split](https://huggingface.co/datasets/GXCafe/ai-agent-failure-logs/tree/main/cleaned) is included,
 updated as the organisation keeps running).
 
@@ -111,13 +112,13 @@ that the call happened, not whether the answer was usable.
 
 | Count | Type | Example message |
 |---:|---|---|
-| 4514 | `too_short` | `too short (0 chars, minimum 150)` |
-| 3305 | `forbidden_present` | `あってはならないものが含まれる: (お客様/顧客)の声` |
-| 2406 | `other` | `日本語が壊れている` |
-| 1598 | `missing_required` | `missing required: 判定[:：]` |
-| 898 | `broken_language_mix` | `Japanese and English mixed into nonsense (4 English function` |
-| 510 | `chinese_in_japanese` | `Chinese characters in Japanese output: 资` |
-| 404 | `not_japanese` | `not Japanese (no kana at all)` |
+| 4522 | `too_short` | `too short (0 chars, minimum 150)` |
+| 3319 | `forbidden_present` | `あってはならないものが含まれる: (お客様/顧客)の声` |
+| 2414 | `other` | `日本語が壊れている` |
+| 1602 | `missing_required` | `missing required: 判定[:：]` |
+| 902 | `broken_language_mix` | `Japanese and English mixed into nonsense (4 English function` |
+| 513 | `chinese_in_japanese` | `Chinese characters in Japanese output: 资` |
+| 406 | `not_japanese` | `not Japanese (no kana at all)` |
 | 309 | `answer_to_other_question` | `別の仕事の答え（採点用のJSON）が返ってきている` |
 | 290 | `unearned_claim` | `claims customers it does not have (ja)` |
 | 63 | `invented_specifics` | `材料に無い具体を書いている（readme.json, MIT）` |
@@ -158,7 +159,7 @@ The list grows. Each new failure we hit becomes a check, and the check stays.
      また「自分のログを判定」は、顧客のデータを受け取って処理する形で、
      対応コストをゼロに保つ設計と矛盾するため落とした。 -->
 
-## Not buying yet? Take the free kit
+## The free kit: 24 checks and 3 templates
 
 **[The Unattended-Operation Kit for Local-LLM Agents — free](https://gxcafe.co.jp/harness-kit/?utm_source=npm-honto&utm_medium=readme&utm_campaign=harness-kit)**
 
@@ -208,10 +209,10 @@ asserts(doc, /trusted by/);                        // false if quoted or denied
 ## Where this came from
 
 We run an organization of 78 agents on local models, unattended. For 69 days we recorded
-every failure — not that a run failed, but what was wrong with the answer. 11802 records.
+every failure — not that a run failed, but what was wrong with the answer. 11850 records.
 
 The distribution was not what we expected. Refusals and off-target answers, the failures
-most evals are built around, were **2.4%**. 43% of everything was *shape*: the
+most evals are built around, were **2.4%**. 42% of everything was *shape*: the
 model answered, and skipped the line the next stage reads.
 
 **[What actually breaks when you run LLM agents unattended for 69 days](https://huggingface.co/datasets/GXCafe/ai-agent-failure-logs/blob/main/what-breaks.md)**
