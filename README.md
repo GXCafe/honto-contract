@@ -218,6 +218,11 @@ model answered, and skipped the line the next stage reads.
 **[What actually breaks when you run LLM agents unattended for 69 days](https://huggingface.co/datasets/GXCafe/ai-agent-failure-logs/blob/main/what-breaks.md)**
 — the numbers, the types, and what we changed.
 
+## More write-ups
+
+We publish what breaks on our own fleet as we find it —
+[GX Cafe engineering notes](https://gxcafe.github.io/tech-blog/) (12 posts, no signup).
+
 ## Paid tiers
 
 The checker above is MIT and always free. The dataset is CC BY 4.0 and always free.
